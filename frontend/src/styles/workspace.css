@@ -1,0 +1,441 @@
+.workspace {
+  --rail: 246px;
+  min-height: 100dvh;
+  background: var(--wash);
+  overflow-wrap: anywhere;
+}
+.workspace.mini {
+  --rail: 82px;
+}
+.workspace aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--rail);
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  padding: 0 16px 20px;
+  z-index: 3;
+  overflow: auto;
+}
+.workBody {
+  margin-left: var(--rail);
+}
+.workspace header,
+.brandSlot {
+  display: flex;
+  gap: 16px;
+  height: 76px;
+  align-items: center;
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.workspace header {
+  padding: 0 clamp(18px, 3vw, 44px);
+}
+.workspace header b {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.brandSlot {
+  justify-content: center;
+  margin-bottom: 26px;
+}
+.workspace .compactLogo,
+.workspace .mobileSide {
+  display: none;
+}
+.initials,
+.workspace.mini .compactLogo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.workspace [role="navigation"] a,
+.workspace .exit {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 560;
+  font-size: 14px;
+  margin-bottom: 6px;
+  padding: 14px;
+  border-radius: 12px;
+}
+.workspace aside svg {
+  flex-shrink: 0;
+}
+.workspace [role="navigation"] a:hover,
+.workspace [role="navigation"] .active,
+.workspace .exit:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.upcoming {
+  border-top: 1px solid var(--line);
+  margin: 24px 12px;
+  padding: 24px 0;
+  font-size: 13px;
+}
+.upcoming b,
+.eyeline {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+}
+.upcoming p {
+  margin-top: 8px;
+}
+.workspace .exit {
+  margin-top: auto;
+}
+.workspace main {
+  margin: auto;
+  max-width: 1380px;
+  padding: clamp(20px, 3vw, 44px);
+}
+.workspace h1 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  margin: 6px 0;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+.pageHead,
+.panelHead,
+.goalPicker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pageHead {
+  margin-bottom: 28px;
+}
+.pageHead > div {
+  flex: 1;
+  min-width: min(260px, 100%);
+}
+.workspace p,
+.workspace dt,
+.panelHead span,
+.recordForm p {
+  font-size: 14px;
+  color: var(--muted);
+}
+.workspace .panel {
+  background: var(--bg);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 10px #17235204;
+  padding: clamp(18px, 2vw, 28px);
+  min-width: 0;
+}
+.panelHead {
+  margin-bottom: 14px;
+}
+.workspace h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+}
+.metrics,
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+.metrics .panel > svg,
+.blank > svg {
+  float: right;
+  color: var(--accent);
+  padding: 10px;
+  width: 41px;
+  height: 41px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.metrics .panel:nth-child(2) > svg {
+  color: var(--green);
+  background: #10b98117;
+}
+.metrics .panel:nth-child(3) > svg {
+  color: var(--violet);
+  background: #965df217;
+}
+.metrics .panel:not(.topics) h2 {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 550;
+  letter-spacing: 0;
+}
+.metrics b {
+  display: block;
+  font-size: clamp(22px, 2vw, 28px);
+  letter-spacing: -0.045em;
+  margin: 12px 0 6px;
+  line-height: 1.25;
+}
+.panel a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.panel a:hover {
+  text-decoration: underline;
+}
+.overviewGrid {
+  grid-template-columns: minmax(0, 1.85fr) minmax(265px, 1fr);
+}
+.workspace dt {
+  margin: 16px 0 3px;
+  font-size: 13px;
+}
+.workspace dd {
+  font-size: 15px;
+  font-weight: 550;
+}
+.chart {
+  margin-top: 24px;
+  overflow: auto;
+  max-height: 460px;
+}
+.blank {
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 54px 0;
+}
+.blank > svg {
+  width: 56px;
+  height: 56px;
+  padding: 14px;
+}
+.blank p {
+  max-width: 340px;
+}
+.tableScroll {
+  overflow: auto;
+}
+.workspace table {
+  width: 100%;
+  font-size: 14px;
+  text-align: left;
+  border-collapse: collapse;
+}
+.workspace th,
+.workspace td {
+  padding: 14px 10px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.workspace th {
+  background: var(--wash);
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.workspace td:first-child {
+  white-space: normal;
+  min-width: 145px;
+  font-weight: 600;
+}
+.workspace td:last-child {
+  width: 1%;
+}
+.pending {
+  color: var(--warning);
+}
+.danger {
+  color: #dc2626;
+}
+.dark .danger {
+  color: #fca5a5;
+}
+.workspace .destructive {
+  background: #b91c1c;
+}
+.recordForm {
+  display: grid;
+  gap: 18px;
+}
+.recordForm label,
+.goalPicker label {
+  min-width: 0;
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+}
+.recordForm input,
+.goalPicker select {
+  display: block;
+  background: var(--wash);
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  margin-top: 8px;
+  height: 50px;
+}
+.workspace button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+.goalPicker {
+  align-items: end;
+  margin-bottom: 14px;
+}
+.topics h2 {
+  color: var(--accent);
+}
+.topics h3 {
+  margin: 20px 0 10px;
+  font-size: 14px;
+}
+.topics ul {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.topics li {
+  background: var(--soft);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+}
+@media (min-width: 901px) {
+  .mini aside span,
+  .mini aside .logo,
+  .mini .upcoming {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .overviewGrid {
+    grid-template-columns: 100%;
+  }
+  .metrics {
+    gap: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .workspace .workBody {
+    margin: 0;
+  }
+  .workspace aside,
+  .workspace .collapseSide,
+  .workspace .brandSlot {
+    display: none;
+  }
+  .workspace .mobileSide {
+    display: grid;
+  }
+  .workspace.menuOpen aside {
+    display: flex;
+    inset: 68px 0 auto;
+    width: 100%;
+    padding-top: 12px;
+    max-height: calc(100dvh - 68px);
+    box-shadow: 0 12px 15px #15123012;
+  }
+  .workspace header {
+    height: 68px;
+    gap: 10px;
+  }
+  .workspace .upcoming {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .metrics {
+    grid-template-columns: 100%;
+  }
+  .metrics b {
+    margin: 6px 0;
+  }
+  .goalPicker {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+  .workspace header b {
+    font-size: 13px;
+  }
+  .workspace .panelHead {
+    gap: 8px;
+  }
+  .workspace .tableScroll table,
+  .workspace tbody {
+    display: block;
+  }
+  .workspace thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    overflow: hidden;
+  }
+  .workspace tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    gap: 8px;
+  }
+  .workspace td {
+    display: block;
+    border: none;
+    padding: 0;
+    font-size: 14px;
+    white-space: normal;
+  }
+  .workspace td:first-child,
+  .workspace td:last-child {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .workspace td:first-child {
+    font-size: 16px;
+  }
+  .workspace td:before {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .workspace td:nth-child(2):before {
+    content: "Semester";
+  }
+  .workspace td:nth-child(3):before {
+    content: "Obtained";
+  }
+  .workspace td:nth-child(4):before {
+    content: "Maximum";
+  }
+  .workspace td:nth-child(5):before {
+    content: "Percentage";
+  }
+}
+.btn.tutorLaunch {
+  position: fixed;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 16px;
+  z-index: 12;
+  box-shadow: 0 4px 16px #312e8133;
+}
+main:has(.tutorLaunch) {
+  padding-bottom: 96px;
+}

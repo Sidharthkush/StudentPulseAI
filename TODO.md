@@ -1,0 +1,40 @@
+# Roadmap
+- [x] Phase 1: Setup, architecture and UI foundation
+- [ ] Phase 2: Landing page refinement and Firebase authentication
+  - [x] Connect navigation, implement Firebase sign-in, registration, verification, password recovery, persistent sessions and logout
+  - [x] Protect onboarding and verify ID tokens in GET /api/auth/me
+  - [x] Test anonymous navigation, missing settings and rejection paths
+  - [x] Configure Firebase web and Admin credentials
+  - [ ] Verify email, Google, password reset, session restoration, authenticated API access and logout end to end
+- [ ] Phase 3: MongoDB student profiles and onboarding
+  - [x] Implement Firebase-protected profile reads and writes, unique UID index and server-managed timestamps
+  - [x] Build three-step onboarding with same-tab draft recovery, protected dashboard and editing
+  - [x] Test local MongoDB persistence, UID isolation, rejection paths, form navigation and routing logic
+  - [ ] Confirm live Firebase account onboarding, returning sessions and profile isolation across two verified accounts
+- [x] Phase 4: Dashboard, academic records and career goals
+  - [x] Responsive navigation, profile summary, weighted results, subject charts and empty states
+  - [x] Authenticated academic CRUD, duplicate protection, pending marks and MongoDB ownership tests
+  - [x] Goal changes and versioned Java Developer topic catalogue
+  - [ ] Confirm end-to-end dashboard refresh and record isolation with two live Firebase accounts
+- [x] Phase 5: Assessment engine and skill gap analysis
+  - [x] Seed 90 versioned questions covering 15 Java Developer topics
+  - [x] Save adaptive sessions, reject replays and scope all student access to verified UIDs
+  - [x] Compare marks with topic evidence and provide review, recommendations and report history
+  - [x] Test adaptive paths, ownership, persistence and browser completion using isolated test identities
+  - [ ] Confirm the full assessment with a live signed-in Firebase account
+- [x] Phase 6: Gemini AI integration and personalised roadmap
+  - [x] Add provider interface, de-identified study briefs, structured validation and quota/error handling
+  - [x] Save report-linked versions, ungraded exercises and activity progress in MongoDB
+  - [x] Test the SDK offline, ownership, cache reuse, regeneration and browser progress
+  - [ ] Verify a live generation with a free-tier Gemini key and signed-in student
+- [x] Phase 7: Practice centre and progress analytics
+  - [x] Separate verified practice and ungraded roadmap tasks from formal scores
+  - [x] Group mistakes and retries by question and preserve earlier attempt history
+  - [x] Track activity completion and open the next incomplete activity
+  - [x] Add matched reassessments, subject charts and comparable topic changes
+  - [x] Test practice, retries, matched scoring, persistence and access isolation with test identities
+- [ ] Phase 8: Testing, responsive design and final improvements
+  - [x] Add ungraded adaptive Java Developer AI questions with bank fallback, private attempt storage and replay checks
+  - [x] Add an English and Hinglish tutor with completed topic summaries and bounded conversation context
+  - [x] Verify both Gemini calls with synthetic prompts, API tests and mobile browser tests with simulated responses
+  - [ ] Confirm both flows end to end with a signed-in Firebase student

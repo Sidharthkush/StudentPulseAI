@@ -1,0 +1,76 @@
+# Two foundational and two medium reserve items per topic
+[OOP]
+Concept|Which Java keyword restricts a field to its enclosing class and nestmates?|private|public|static|Private access prevents unrelated classes from accessing the field directly.
+Choice|Which describes an instance of a class?|An object|A package|An import|An object holds the state of one instance.
+Java output|class Counter { int n; }\nCounter a=new Counter(), b=new Counter(); a.n++;\nSystem.out.print(b.n);|0|1|2|Each instance has its own n, initially zero.
+Java output|class C { static int n; C(){n++;} }\nnew C(); new C(); System.out.print(C.n);|2|1|0|Both constructors increment the same static field.
+[Inheritance]
+Concept|Which class is the direct superclass of a Java class declared as class Dog extends Animal?|Animal|Dog|String|The type following extends is the direct parent.
+Choice|Which modifier prevents subclassing a Java class?|final|public|abstract|A final class cannot be extended.
+Java output|class A { int n=4; }\nclass B extends A { int f(){return n*2;} }\nSystem.out.print(new B().f());|8|4|0|B inherits n with the value 4.
+Concept|How can a subclass constructor pass 7 to a superclass constructor accepting an int?|super(7);|this(7);|new super(7);|super invokes the direct superclass constructor while this delegates within the class.
+[Polymorphism]
+Concept|Can a method accepting an Animal parameter receive a Dog that extends Animal?|Yes|Only if Animal is final|Never|A Dog reference can be widened to Animal.
+Choice|Which annotation asks the compiler to check an intended override?|@Override|@Inherited|@Deprecated|The compiler checks that the annotated method overrides or implements a supertype method.
+Java output|class A { String name(){return "A";} }\nclass B extends A { String name(){return "B";} }\nA[] a={new B(),new A()}; for(A x:a) System.out.print(x.name());|BA|AB|AA|The two calls dispatch to B and then A.
+Java output|class C { int size(int n){return 1;} int size(double n){return 2;} }\nSystem.out.print(new C().size(3.5));|2|1|Compilation error|The literal 3.5 has type double and selects that overload.
+[Exceptions]
+Choice|Which block surrounds statements whose exceptions you want to handle?|try|import|switch|A try block groups statements for exception handling.
+Concept|Which exception family is unchecked in Java?|RuntimeException|IOException|SQLException|RuntimeException subclasses do not require a catch or throws declaration.
+Java output|try { int[] a={5}; System.out.print(a[1]); }\ncatch(IndexOutOfBoundsException e){System.out.print("X");}|X|5|0|Index 1 is outside a one-element array. The catch handles the exception.
+Java output|try {System.out.print("A");} catch(RuntimeException e){System.out.print("B");} finally {System.out.print("C");}|AC|ABC|A|Normal execution skips the catch and executes finally.
+[Collections]
+Choice|Which collection type permits duplicate entries in indexed positions?|List|Set|Map keys|A list preserves positions and may contain equal items.
+Choice|Which method reports the number of entries in a Java Map?|size()|length()|countKeys()|Map defines size for the number of key-value pairs.
+Java output|List<String> a=new ArrayList<>(); a.add("A"); a.add(0,"B"); System.out.print(a.get(1));|A|B|null|Inserting at index zero shifts A right.
+Java output|Map<String,Integer> m=new HashMap<>(); m.put("a",3); System.out.print(m.getOrDefault("b",9));|9|3|null|The key b is absent so the supplied default is returned.
+[Arrays]
+Choice|Which expression returns the number of slots in Java array a?|a.length|a.length()|a.size()|Array length is a field.
+Java output|int[] a={6,3,8}; System.out.print(a[1]);|3|6|8|Index 1 refers to the second entry.
+Java output|int[] a={1,2,4}; int s=0; for(int x:a) s+=x; System.out.print(s);|7|4|3|The loop adds all three elements.
+Java output|int[] a={2,0,1}; System.out.print(a[a[0]]);|1|0|2|The first lookup yields index 2 and the second yields 1.
+[Stacks]
+Choice|What does peek do on a nonempty stack?|Reads the top without removal|Removes the bottom|Clears all items|Peek leaves the stack intact.
+Choice|Push X then Y on an empty stack. Which is on top?|Y|X|Neither|The latest push is at the top.
+Choice|An empty stack receives push 4, push 7, pop, push 9, pop. Which value remains?|4|7|9|The pops remove 7 and 9.
+Concept|Why is a stack useful for matching nested brackets?|The most recent unclosed bracket must close first|The earliest bracket must close first|Bracket order is irrelevant|Nested pairs close in reverse opening order.
+[Queues]
+Concept|Where does a standard FIFO dequeue remove an item?|Front|Rear|Middle|The oldest entry is at the front.
+Choice|Three items enter an empty FIFO queue in order X, Y, Z. Which leaves first?|X|Y|Z|X arrived earliest.
+Choice|A queue starts with 1,2,3 front to rear. Dequeue twice and enqueue 4. Which order remains?|3,4|4,3|1,4|The first two items leave and 4 joins the rear.
+Concept|Why does breadth-first traversal normally use a FIFO queue?|It processes discovered vertices in layer order|It always chooses the largest weight|It reverses discovery order|Earlier discovered vertices are processed before later layers.
+[Searching]
+Choice|What does a successful search locate?|A matching element|The sum of all elements|Only the largest element|Searching finds an element satisfying a target condition.
+Concept|Which search repeatedly halves an ordered search interval?|Binary search|Linear search|Sequential scan|Binary search eliminates half the candidates per step.
+Choice|Search for 3 in [1,3,5,7,9]. After probing 5 which values remain candidates?|1 and 3|7 and 9|5 and 7|The target is less than the middle value so only the left half remains.
+Choice|With inclusive low 4 and high 10, which index is low + floor((high-low)/2)?|7|6|8|The interval difference is 6 so add 3 to low.
+[Sorting]
+Choice|Which sequence is sorted descending?|9,5,2|2,5,9|5,9,2|Descending order places larger numbers first.
+Concept|Which basic operation exchanges two array entries?|Swap|Search|Append|A swap interchanges the two stored values.
+Choice|After one ascending selection-sort pass on [6,4,1,3], swapping the minimum with the first element, what is the array?|[1,4,6,3]|[1,3,4,6]|[4,1,3,6]|Only the minimum 1 and first entry 6 exchange places.
+Choice|Insert 3 into the sorted prefix [1,4,5] using insertion sort. How many existing values shift right?|2|1|3|Only 4 and 5 are greater than 3.
+[SQL filtering]
+SQL|Which clause filters individual rows before grouping?|WHERE|ORDER BY|HAVING|WHERE tests each row before aggregates are calculated.
+SQL|Select products priced strictly below 50. Which condition works?|price < 50|price <= 50|price > 50|A strict comparison excludes the boundary.
+SQL|Which filter selects names starting with the uppercase letter M under case-sensitive comparison?|name LIKE 'M%'|name LIKE '%M'|name = 'M%'|The trailing wildcard permits any suffix.
+SQL|A column contains 1, NULL, 4, 6. How many rows pass WHERE n IS NULL OR n > 4?|2|1|3|The NULL row and the row containing 6 pass.
+[Joins]
+SQL|Which clause states how rows match in a standard INNER JOIN with an explicit condition?|ON|ORDER BY|LIMIT|ON specifies the relationship between the two sides.
+SQL|A left row has no match in a LEFT JOIN. What fills columns from the right table?|NULL|Zero|The nearest matching row|A left join extends unmatched rows with NULLs.
+SQL|A contains keys 2,2,5. B contains keys 2,2,8. How many rows does an inner equality join on key produce?|4|2|6|Each of two left rows with key 2 matches both right rows with key 2.
+SQL|From accounts a LEFT JOIN payments p ON a.id=p.account_id, how do you find accounts with no payments when p.id is a non-null primary key?|WHERE p.id IS NULL|WHERE a.id IS NULL|WHERE p.id = NULL|An unmatched account has NULL in every right-side column including p.id.
+[Grouping]
+SQL|Which aggregate returns the largest amount in each group?|MAX(amount)|SUM(amount)|COUNT(amount)|MAX returns the highest non-null value.
+SQL|Group non-null rows with cities A,A,B by city. How many groups result?|2|3|1|Each distinct city forms one group.
+SQL|Amounts for team A are 3 and 7, and team B has 4. Which team passes HAVING SUM(amount) > 9 after grouping by team?|A only|B only|Neither|A totals 10 and B totals 4.
+SQL|A group contains amounts 0, NULL, 8. What does COUNT(amount) return?|2|3|1|COUNT counts the zero and 8 but skips NULL.
+[Keys]
+Concept|What is a key made of multiple columns called?|Composite key|Single attribute|View|The columns jointly identify a record.
+Choice|Can two rows in one table have the same primary key value?|No|Yes, always|Only if their other fields differ|Primary key uniqueness applies to every row.
+SQL|Orders.customer_id references customers.id. What happens when inserting a non-null customer_id absent from customers with immediate foreign key enforcement?|Insert is rejected|Parent is created automatically|Child is silently skipped|The referenced key must exist.
+Concept|A table has two distinct candidate keys. One is chosen as primary. What is the other called?|Alternate key|Foreign key by definition|Non-key attribute|An unselected candidate key is an alternate key.
+[Normalization]
+Concept|What is an update anomaly?|Copies of a fact become inconsistent|A query returns no rows|An index is created|Repeated facts require coordinated updates and can diverge.
+Choice|Which normal form requires atomic column values in the conventional relational model?|First normal form|Only third normal form|Only BCNF|First normal form requires single atomic values for the chosen domain.
+Concept|A table uses (order_id, product_id) as its only candidate key. Product name depends only on product_id. Which change removes that partial dependency?|Store product names in a products table keyed by product_id|Repeat the name on every line|Sort rows by product name|Separate product facts from facts about order lines.
+Concept|A table in 1NF has only one candidate key consisting of a single attribute. Can a non-key attribute depend on just part of that key under the usual partial dependency test?|No nonempty proper part exists|Yes, every such table violates 2NF|Only if rows are sorted|A single attribute has no smaller nonempty subset.

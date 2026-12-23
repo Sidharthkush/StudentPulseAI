@@ -1,0 +1,107 @@
+# Topic headings followed by two foundational, two medium and two advanced items.
+# Format: type|prompt|answer|distractor|distractor|explanation
+[OOP]
+Concept|What bundles state and related behaviour behind an interface?|Encapsulation|Recursion|Sorting|Encapsulation groups data with operations and controls access.
+Choice|What creates a new instance of a concrete Java class C with a no-argument constructor?|new C()|C.class|class C|new allocates the object and invokes the constructor.
+Java output|class Box { int n; }\nBox a=new Box(); Box b=a; b.n=5;\nSystem.out.print(a.n);|5|0|Compilation error|Both variables refer to the same Box.
+Concept|A wallet must reject negative deposits. Which design enforces this for callers?|Private balance and a validating deposit method|Public balance|A public setter without checks|Keeping the balance private prevents callers bypassing validation.
+Java output|class Box { int n=1; }\nBox a=new Box(); Box b=a; b=new Box(); b.n=8;\nSystem.out.print(a.n);|1|8|0|Reassigning b leaves a pointing at the first object.
+Choice|A class stores a private mutable Date supplied by its caller. How can it prevent outside mutation of that field through aliases?|Copy the Date on input and output|Make only the reference final|Return the original Date from a getter|A final reference does not freeze its target. Defensive copies isolate the internal Date.
+[Inheritance]
+Choice|Which keyword declares a Java class as a subclass of another class?|extends|imports|inherits|A class extends its direct superclass.
+Concept|Can one Java class directly extend two classes?|No|Yes, always|Only if both are abstract|Java allows one direct superclass and multiple interfaces.
+Java output|class A { A(){System.out.print("A");} }\nclass B extends A { B(){System.out.print("B");} }\nnew B();|AB|BA|B|The implicit super() runs the parent constructor first.
+Concept|Which members cannot be inherited as members of a Java subclass?|Constructors|Protected methods|Public instance fields|Constructors initialise their declaring class and are invoked rather than inherited.
+Java output|class A { int x=2; }\nclass B extends A { int x=7; int sum(){return super.x+x;} }\nSystem.out.print(new B().sum());|9|14|4|super.x accesses the hidden parent field while x denotes the child field.
+Choice|A superclass has only a constructor A(int n). Its direct subclass B declares no constructor. What happens?|Compilation fails|It passes zero automatically|It skips the parent constructor|The generated constructor attempts super(), which does not exist.
+[Polymorphism]
+Concept|What is a subclass providing its own implementation of an inherited instance method called?|Overriding|Overloading|Boxing|An override replaces inherited behaviour for instances of the subclass.
+Choice|Which change creates an overloaded Java method?|Different parameter list|Only a different return type|Only different parameter names|Overload resolution uses the method name and parameter types.
+Java output|class A { int f(){return 1;} }\nclass B extends A { int f(){return 2;} }\nA x=new B(); System.out.print(x.f());|2|1|Compilation error|The runtime object selects the overridden instance method.
+Concept|An Animal reference holds a Dog. Which determines the implementation of an overridden instance method?|Runtime object type|Variable name|Declared reference type alone|Dynamic dispatch uses the receiver object at runtime.
+Java output|class A { int x=1; int f(){return x;} }\nclass B extends A { int x=2; int f(){return x;} }\nA a=new B(); System.out.print(a.x+a.f());|3|2|4|Field access uses A, but the overridden method runs in B.
+Java output|class C { int f(Object x){return 1;} int f(String x){return 2;} }\nObject s="hi"; System.out.print(new C().f(s));|1|2|Compilation error|Overload selection uses the compile-time argument type Object.
+[Exceptions]
+Choice|Which block handles a matching exception thrown in a try block?|catch|throws|import|A matching catch receives the exception.
+Concept|What does throw do?|Raises an exception|Declares a package|Retries a method|throw transfers control by raising the supplied throwable.
+Java output|try { Integer.parseInt("x"); System.out.print(1); }\ncatch(NumberFormatException e){System.out.print(2);}\nfinally {System.out.print(3);}|23|13|2|Parsing fails before 1 is printed. The handler and finally block run.
+Choice|A method calls an operation that declares IOException. What must the method normally do?|Catch it or declare it|Ignore it because it is unchecked|Return null|IOException is checked by the compiler.
+Java output|class C { int f(){try{return 1;}finally{return 2;}} }\nSystem.out.print(new C().f());|2|1|Compilation error|A return in finally replaces the pending return. Avoid this pattern.
+Choice|A try-with-resources body throws X and closing its sole resource throws Y. Which exception normally propagates?|X with Y suppressed|Y with X suppressed|Neither|The body exception remains primary and the close failure is attached as suppressed.
+[Collections]
+Choice|Which Java collection interface disallows duplicate elements?|Set|List|Deque|A Set stores distinct elements.
+Choice|Which Java interface associates keys with values?|Map|Queue|List|A Map retrieves values by key.
+Java output|Set<Integer> s=new HashSet<>();\ns.add(2); s.add(2); s.add(3);\nSystem.out.print(s.size());|2|3|1|Duplicate Integer values occupy one set entry.
+Java output|Map<String,Integer> m=new HashMap<>();\nm.put("x",1); m.put("x",4);\nSystem.out.print(m.get("x"));|4|1|5|put replaces the previous value for that key.
+Java output|List<Integer> a=new ArrayList<>(List.of(1,2,3));\na.remove(1); System.out.print(a);|[1, 3]|[2, 3]|[1, 2]|An int argument selects remove(index). Index 1 holds 2.
+Concept|Why can changing a field used in a HashMap key's hashCode break lookup?|Lookup may search a different bucket|The key is automatically deleted|The map always rehashes on field writes|The entry was stored using the old hash and is not moved when the key changes.
+[Arrays]
+Choice|What is the first valid index of a nonempty Java array?|0|1|-1|Java arrays are zero-indexed.
+Choice|An array has length 6. What is its last valid index?|5|6|7|Subtract one from the length for the final index.
+Java output|int[] a={4,7,9};\nSystem.out.print(a[a.length-2]);|7|9|4|Length 3 minus 2 gives index 1.
+Java output|int[] a=new int[3]; a[2]=6;\nSystem.out.print(a[0]+a[2]);|6|9|Compilation error|An int array is initialised with zeroes.
+Java output|int[] a={1,2,3,4};\nfor(int i=1;i<a.length;i++) a[i]+=a[i-1];\nSystem.out.print(a[3]);|10|7|4|Each update reads the preceding running sum, producing 1, 3, 6, 10.
+Java output|int[][] a={{1},{2,3}}; int[][] b=a.clone();\nb[1][0]=8; System.out.print(a[1][0]);|8|2|0|Cloning the outer array shares the inner array references.
+[Stacks]
+Concept|Which removal rule defines a stack?|Last in, first out|First in, first out|Smallest first|The newest item is on top.
+Choice|Which conventional stack operation removes the top item?|pop|peek|push|pop removes the top while peek only reads it.
+Choice|Push A, push B, pop, push C. What is on top?|C|A|B|B was removed and C was pushed last.
+Choice|Push 2, 5, 8 then pop twice. What value is returned by the second pop?|5|2|8|The removal order starts with 8 then 5.
+Choice|Evaluate the postfix expression 8 2 3 * - using a stack.|2|18|-2|Multiply 2 by 3 then subtract 6 from 8. Preserve operand order.
+Choice|With input 1, 2, 3 pushed in order and pops allowed between pushes, which output is impossible using one stack?|3, 1, 2|2, 1, 3|3, 2, 1|After outputting 3 first, 2 is above 1 and must leave first.
+[Queues]
+Concept|Which removal order describes a normal FIFO queue?|Oldest item first|Newest item first|Largest item first|FIFO serves items in arrival order.
+Choice|Which conventional operation adds to the rear of a FIFO queue?|Enqueue|Dequeue|Peek|Enqueue appends a new item.
+Choice|Enqueue A and B, dequeue once, then enqueue C. Which item leaves next?|B|A|C|A already left. B arrived before C.
+Choice|A queue contains 4, 7, 9 from front to rear. Move the front item to the rear. What is the front now?|7|4|9|Removing 4 exposes 7. Appending 4 does not change the new front.
+Choice|A circular queue uses indices 0 through 6. The next insertion index is 6. After three successful inserts, what is the next index?|2|3|1|Advance modulo 7. The next indices are 0, 1, 2.
+Concept|A queue uses two stacks. Each item is pushed once, transferred at most once and popped once. What is amortized time per operation?|O(1)|O(n)|O(log n)|Each item causes a bounded number of stack operations over its lifetime.
+[Searching]
+Concept|What ordering does ordinary binary search require?|Sorted by the search key|Random order|All keys equal|Sorted order allows half of the remaining range to be discarded.
+Choice|Which search can scan an unsorted list without preprocessing?|Linear search|Ordinary binary search|Binary search for the first occurrence|A linear scan checks entries in sequence.
+Choice|Binary search checks 12 in an ascending array. The target is 17. Which side remains?|Right of 12|Left of 12|Neither|Values to the left cannot exceed 12.
+Choice|A linear search of 15 elements finds no match. How many entries does it check?|15|4|14|Without an ordering guarantee, every entry must be checked.
+Choice|Binary search with inclusive bounds uses floor midpoint. How many probes find 7 in [1,2,3,4,5,6,7]?|3|2|4|The probes are 4, then 6, then 7.
+Choice|To find the first occurrence in an ascending array, what should inclusive binary search do on a match?|Save the index and continue left|Immediately return the index|Discard the left half|An earlier equal value may exist. Preserve the match as a candidate.
+[Sorting]
+Concept|What does ascending numeric order mean?|Smallest to largest|Largest to smallest|Original insertion order|In ascending order each value is at least the previous value.
+Choice|Which algorithm repeatedly selects the smallest remaining element for the next position?|Selection sort|Linear search|Binary search|Selection sort grows the sorted prefix by choosing the next minimum.
+Choice|One left-to-right ascending bubble pass on [3,2,1] gives which array?|[2,1,3]|[1,2,3]|[2,3,1]|Swap 3 with 2 then with 1, moving the largest value to the end.
+Concept|What does stable sorting preserve?|Relative order of equal keys|All original positions|Array length only|Records tied on the sorting key remain in their original relative order.
+Choice|Standard merge sort splits evenly and merges in linear time. What is its worst-case time?|O(n log n)|O(n squared)|O(log n)|There are logarithmically many levels with linear work per level.
+Choice|Quicksort on distinct keys always chooses the smallest pivot. What is its running time on n items?|Quadratic|Linear|Logarithmic|The remaining partition shrinks by only one item at each step.
+[SQL filtering]
+SQL|Select students aged at least 18. Which clause follows SELECT * FROM students?|WHERE age >= 18|WHERE age > 18|WHERE age < 18|At least includes age 18 itself.
+SQL|Find orders with missing shipped_at values. Which predicate is correct?|shipped_at IS NULL|shipped_at = NULL|shipped_at <> NULL|NULL requires an IS NULL test.
+SQL|Find active students from either Delhi or Pune. Which filter is correct?|active = 1 AND city IN ('Delhi','Pune')|active = 1 AND city = 'Delhi' OR city = 'Pune'|active = 1 OR city IN ('Delhi','Pune')|IN groups both cities under the active requirement. AND binds more tightly than OR.
+SQL|For scores 49, 50, 60, 61, how many pass WHERE score BETWEEN 50 AND 60?|2|1|0|BETWEEN includes both boundaries.
+SQL|For codes 1, 2, 3, how many pass WHERE code NOT IN (1,NULL)?|0|2|1|For 2 and 3 the comparison against NULL is unknown. WHERE retains only true predicates.
+SQL|A table has prices NULL, 5, 9. How many rows pass WHERE NOT (price < 7)?|1|2|3|The NULL comparison remains unknown after NOT. Only 9 passes.
+[Joins]
+SQL|Which join keeps only rows with matching keys on both sides?|INNER JOIN|LEFT JOIN|FULL OUTER JOIN|An inner join emits matching pairs only.
+SQL|Show every student, including students with no enrolment. Start with students on the left. Which join should you use?|LEFT JOIN|INNER JOIN|CROSS JOIN|A left join preserves unmatched students with NULL enrolment columns.
+SQL|Students have IDs 1, 2, 3. Enrolment student IDs are 1, 1, 3. How many rows does an INNER JOIN on student ID return?|3|2|4|ID 1 contributes two matching pairs, ID 3 one and ID 2 none.
+SQL|Customers have IDs 1 and 2. Orders reference customer 1 twice. How many rows result from customers LEFT JOIN orders on customer ID?|3|2|1|Two matches for customer 1 plus one NULL-extended row for customer 2.
+SQL|Keep all customers but attach only paid orders. Where should the paid filter go in a LEFT JOIN?|In ON alongside the key match|In WHERE orders.paid = 1|Use an INNER JOIN instead|Filtering in ON preserves unmatched customers. A WHERE test on the right column discards NULL-extended rows.
+SQL|Products have IDs 1, 2, 3. Sales reference product 1 twice and product 3 once. After products LEFT JOIN sales, what are COUNT(*) and COUNT(sales.id) if sales.id is never NULL in sales?|4 and 3|3 and 3|4 and 4|The unmatched product creates one extra row. COUNT(column) skips its NULL value.
+[Grouping]
+SQL|Which clause creates one group per department?|GROUP BY department|ORDER BY department|WHERE department|GROUP BY partitions rows with equal department values.
+SQL|Which expression counts every row in a group?|COUNT(*)|SUM(price)|MAX(id)|COUNT(*) includes rows even when some columns are NULL.
+SQL|Keep only departments with more than five employees after grouping. Which clause works?|HAVING COUNT(*) > 5|WHERE COUNT(*) > 5|ORDER BY COUNT(*)|HAVING filters aggregate groups after grouping.
+SQL|For amounts 5, NULL, 7 in one group, what is AVG(amount)?|6|4|12|AVG ignores NULL and divides 12 by the two known amounts.
+SQL|Orders (team,amount) are (A,2),(A,8),(B,9). How many groups survive WHERE amount > 3 GROUP BY team HAVING SUM(amount) >= 10?|0|1|2|WHERE removes the 2 before aggregation. The remaining sums are 8 and 9.
+SQL|A group contains codes A, A, B, NULL. What are COUNT(DISTINCT code) and COUNT(code)?|2 and 3|3 and 4|2 and 4|Both skip NULL. DISTINCT also removes the repeated A.
+[Keys]
+Concept|What identifies each row uniquely and cannot contain NULL?|Primary key|Nonunique index|Default value|A primary key guarantees uniqueness and non-null key columns.
+Concept|What links a child row to a referenced parent key?|Foreign key|Sort order|Column alias|Foreign keys enforce referential integrity.
+SQL|An enrolment table allows one row per student per course. Which primary key fits?|Both student_id and course_id together|student_id alone|course_id alone|The pair is unique even though each individual column repeats.
+Concept|What makes a superkey a candidate key?|No proper subset is a superkey|It has multiple columns|It contains every attribute|A candidate key is a minimal set that uniquely identifies a row.
+Concept|R(A,B,C) has only dependencies A → B and B → C. What is the minimal candidate key?|A|B|A and B together|A determines B then C. Removing A loses the ability to derive it.
+SQL|A parent row is referenced by a child. A foreign key specifies ON DELETE RESTRICT. What happens when deleting that parent while the reference exists?|Deletion is rejected|Child is deleted automatically|Child key becomes NULL|RESTRICT prevents deletion while dependent rows reference the key.
+[Normalization]
+Concept|What is a main purpose of relational normalization?|Reduce redundant facts and update anomalies|Guarantee faster queries|Remove all keys|Separating facts reduces conflicting copies and update anomalies.
+Concept|Which design avoids a repeating group of phone numbers in one student row?|One related row per phone number|Phone1 through Phone20 columns|A comma-separated list for independent numbers|Separate rows allow each phone number to be stored and queried independently.
+Concept|A table keyed by (student, course) stores student_name determined by student alone. Which problem is present?|Partial dependency|Missing sort order|No dependency|A non-key attribute depends on only part of the composite key, violating 2NF.
+Concept|Employee ID determines department ID, which determines department name. What describes employee ID determining department name through department ID?|Transitive dependency|Multivalued key|No dependency|The dependency follows through an intermediate attribute.
+Concept|R(A,B,C) has candidate key A and dependencies A → B and B → C only. Which decomposition removes the transitive dependency and preserves both dependencies?|AB and BC|AC and AB|AC and BC|AB stores A determining B and BC stores B determining C. Their common B determines BC.
+Concept|Which condition must hold for every nontrivial functional dependency X → Y in BCNF?|X is a superkey|Y is always a key|X must be a single attribute|BCNF requires every determinant of a nontrivial dependency to be a superkey.

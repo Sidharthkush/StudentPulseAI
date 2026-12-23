@@ -1,0 +1,150 @@
+.roadmap .panel {
+  margin-bottom: 22px;
+}
+.roadmap .reportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.roadmap .resultIcon {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.roadmap .planSettings form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+.planSettings label {
+  display: block;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 580;
+}
+.planSettings .field {
+  display: block;
+  margin-top: 8px;
+  background: var(--wash);
+  padding: 10px 12px;
+  height: 50px;
+  font-size: 15px;
+  font-weight: 450;
+}
+.savedPicker {
+  margin-top: 18px;
+}
+.roadmap .configNotice {
+  border-left: 3px solid var(--warning);
+  padding-left: 12px;
+  color: var(--ink);
+}
+.roadmap [role="alert"] {
+  margin-bottom: 18px;
+}
+.feedbackRow,
+.studyItem {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+}
+.feedbackRow {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  gap: 16px;
+}
+.feedbackRow small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.studyProgress {
+  accent-color: var(--accent);
+  width: 100%;
+  height: 10px;
+  margin-bottom: 12px;
+}
+.studyTitle,
+.duration,
+.checkStudy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studyTitle {
+  margin-bottom: 10px;
+}
+.duration {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+.priority {
+  background: var(--soft);
+  color: var(--accent);
+  padding: 5px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.priority[data-priority="Focus"] {
+  color: var(--warning);
+  background: #ffb30015;
+}
+.studyItem dd,
+.studyItem details p {
+  font-size: 15px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.studyItem details {
+  background: var(--wash);
+  padding: 14px 16px;
+  margin: 16px 0;
+  border-radius: 10px;
+}
+.studyItem details details {
+  background: var(--bg);
+  margin-bottom: 0;
+}
+.studyItem summary,
+.checkStudy {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.studyItem details p {
+  margin-top: 10px;
+  color: var(--ink);
+}
+.checkStudy {
+  width: fit-content;
+}
+.checkStudy input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+@media (max-width: 1120px) {
+  .roadmap .planSettings form {
+    grid-template-columns: minmax(0, 1fr) 150px;
+  }
+  .planSettings .btn {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 650px) {
+  .roadmap .planSettings form,
+  .feedbackRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .duration {
+    margin-left: 0;
+  }
+}

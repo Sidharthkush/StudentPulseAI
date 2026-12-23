@@ -1,0 +1,111 @@
+.auth main {
+  min-height: calc(100dvh - 76px);
+  display: grid;
+  place-items: center;
+  padding: 40px 16px;
+  background:
+    radial-gradient(ellipse at top, #8971ff22, transparent 65%), var(--wash);
+}
+.auth .card {
+  width: min(100%, 460px);
+  min-width: 0;
+  padding: clamp(20px, 5vw, 36px);
+  overflow-wrap: anywhere;
+}
+.authStack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 14px;
+}
+.authStack h1 {
+  font-size: clamp(26px, 5vw, 32px);
+  letter-spacing: -0.045em;
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+.authStack :is(a, .textLink) {
+  color: var(--accent);
+  font-weight: 620;
+}
+.authStack :is(a, .textLink):hover {
+  text-decoration: underline;
+}
+.authStack label {
+  font-weight: 580;
+  display: block;
+  margin-bottom: 7px;
+}
+.authStack .field {
+  font-size: 16px;
+  background: var(--wash);
+}
+.authStack .icon {
+  border: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.authStack .divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.divider:before,
+.divider:after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.authStack .warning,
+.authStack .notice,
+.authStack [role="alert"] {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--wash);
+  border-left: 3px solid var(--warning);
+  font-size: 13px;
+  color: var(--ink);
+}
+.authStack .notice {
+  border-color: var(--green);
+}
+.authStack [role="alert"] {
+  border-color: #ef4444;
+}
+.authStack button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+.googleMark {
+  font-size: 20px;
+  font-weight: 750;
+}
+.authIcon {
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 16px;
+  padding: 12px;
+  width: 56px;
+  height: 56px;
+}
+nav {
+  align-items: center;
+}
+nav .btn {
+  color: white;
+  height: 38px;
+  font-size: 14px;
+  padding-inline: 16px;
+}
+nav .btn:hover {
+  color: white;
+}
+@media (max-width: 940px) and (min-width: 841px) {
+  nav {
+    gap: 15px;
+    padding-right: 12px;
+  }
+}
